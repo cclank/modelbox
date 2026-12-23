@@ -14,6 +14,22 @@
   <img alt="Modes" src="https://img.shields.io/badge/Modes-mock%20%7C%20passthrough-7C3AED">
 </p>
 
+[岚叔（Lanshu / cclank）](https://lanshuagent.com/)开发了 ModelBox，用它记录过 [OpenClaw 的首轮请求](https://lanshuagent.com/essays/x-2026642519476547588/)和 [Hermes 读取 AGENTS.md 的过程](https://lanshuagent.com/essays/x-2044235018567069697/)。
+
+### 三次请求，测清上下文长度
+
+用 Node.js 22 或以上版本，在仓库根目录打开两个终端。先启动本地 mock 服务，再运行[对照脚本](examples/context-probe.mjs)。只发送合成数据，无需密钥。
+
+```sh
+# Terminal 1 · macOS / Linux
+MODELBOX_PORT=18787 MODELBOX_MODE=mock MODELBOX_CAPTURE=false npm start
+
+# Terminal 2
+node examples/context-probe.mjs
+```
+
+先发 hi，再加系统指令，最后加一个工具定义。最后两次的 `promptChars` 都是 87，完整请求体从 133 字节增加到 265 字节。[对照结果与计量方法](https://lanshuagent.com/agent/#lab)。
+
 ## 为什么用 ModelBox
 
 ModelBox 放在 Agent 和模型服务商之间，让你看到“真正送给模型的内容”。
