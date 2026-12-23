@@ -14,6 +14,22 @@
   <img alt="Modes" src="https://img.shields.io/badge/Modes-mock%20%7C%20passthrough-7C3AED">
 </p>
 
+Built by [岚叔 (Lanshu / cclank)](https://lanshuagent.com/). Read the field notes on [OpenClaw’s first request](https://lanshuagent.com/essays/x-2026642519476547588/) and [how Hermes picks up AGENTS.md](https://lanshuagent.com/essays/x-2044235018567069697/) (in Chinese).
+
+### Measure the same greeting three ways
+
+With Node.js 22 or later, open two terminals in the repo root. Start the local mock server, then run the [context probe](examples/context-probe.mjs). It uses synthetic data and needs no API key.
+
+```sh
+# Terminal 1 · macOS / Linux
+MODELBOX_PORT=18787 MODELBOX_MODE=mock MODELBOX_CAPTURE=false npm start
+
+# Terminal 2
+node examples/context-probe.mjs
+```
+
+The probe adds a system message and then a tool definition. In the last two requests, `promptChars` stays at 87 while the JSON body grows from 133 to 265 bytes. The tools array lives outside the serialized messages. [Experiment notes](https://lanshuagent.com/agent/#lab).
+
 ## Why ModelBox
 
 ModelBox sits between your agent and model provider so you can inspect what is actually sent to the model.
